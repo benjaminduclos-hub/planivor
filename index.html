@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#285b43">
+  <meta name="description" content="Planivore, le planificateur de repas familial.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Planivore</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brandmark">♨</div><div><h1>Planivore</h1><p>Le menu de la semaine, sans prise de tête.</p></div></div>
+    <button id="installBtn" class="small hidden">Installer</button>
+  </header>
+  <main>
+    <nav class="tabs" aria-label="Navigation">
+      <button class="tab active" data-tab="menus">Menus</button>
+      <button class="tab" data-tab="recipes">Recettes</button>
+      <button class="tab" data-tab="shopping">Courses</button>
+      <button class="tab" data-tab="history">Historique</button>
+    </nav>
+
+    <section id="menus" class="panel active">
+      <div class="section-head"><div><span class="eyebrow">TA SEMAINE</span><h2>Au menu cette semaine</h2></div><span class="pill">3 personnes</span></div>
+      <div class="controls">
+        <label>Temps max. <select id="timeLimit"><option value="20">20 min</option><option value="30" selected>30 min</option><option value="40">40 min</option></select></label>
+        <label>Repas végétariens <select id="vegCount"><option>1</option><option selected>2</option><option>3</option></select></label>
+        <label class="checkline"><input id="fishToggle" type="checkbox" checked> Poisson inclus</label>
+      </div>
+      <button id="generateBtn" class="primary">✦ Générer une semaine</button>
+      <div id="weekList" class="stack"></div>
+      <p class="hint">Les menus évitent les plats de l'historique local. Tu peux remplacer un repas individuellement.</p>
+    </section>
+
+    <section id="recipes" class="panel">
+      <div class="section-head"><div><span class="eyebrow">PAS À PAS</span><h2>Mes recettes</h2></div></div>
+      <div id="recipeList" class="stack"></div>
+    </section>
+
+    <section id="shopping" class="panel">
+      <div class="section-head"><div><span class="eyebrow">LISTE CONSOLIDÉE</span><h2>Mes courses</h2></div><button id="copyBtn" class="small">Copier</button></div>
+      <p class="hint">Saisis les quantités déjà disponibles. Les achats sont recalculés automatiquement.</p>
+      <div id="shoppingList" class="stack"></div>
+    </section>
+
+    <section id="history" class="panel">
+      <div class="section-head"><div><span class="eyebrow">MÉMOIRE PLANIVORE</span><h2>Historique & favoris</h2></div></div>
+      <h3>Plats déjà proposés</h3><div id="historyList" class="stack"></div>
+      <h3>Favoris</h3><div id="favoriteList" class="stack"></div>
+      <button id="clearHistory" class="secondary">Effacer l'historique</button>
+    </section>
+  </main>
+  <footer>Planivore · Version de démarrage · Données enregistrées sur cet appareil</footer>
+  <script src="app.js"></script>
+</body>
+</html>
